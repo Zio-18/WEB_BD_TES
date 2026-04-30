@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal & Kontak | Zio's Galaxy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Notifikasi sukses/error */
+        .notif {
+            max-width: 850px;
+            margin: 20px auto 0 auto;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .notif-sukses {
+            background: rgba(100,255,218,0.1);
+            border: 1px solid rgba(100,255,218,0.4);
+            color: #64ffda;
+        }
+        .notif-error {
+            background: rgba(255,80,80,0.1);
+            border: 1px solid rgba(255,80,80,0.4);
+            color: #ff6b6b;
+        }
+        .notif.show { display: block; }
+    </style>
+</head>
+<body>
+ 
+    <header class="main-header">
+        <h1>ACADEMIC ORBIT</h1>
+        <nav class="nav-container">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="page2.html" class="nav-link active">Jadwal & Kontak</a>
+        </nav>
+    </header>
+ 
+    <!-- Notifikasi (muncul otomatis setelah submit) -->
+    <div id="notif-sukses" class="notif notif-sukses">✅ Pesan berhasil dikirim! Terima kasih 🚀</div>
+    <div id="notif-error"  class="notif notif-error"  id="notif-error"></div>
+ 
+    <main class="content-wrapper">
+        <section class="glass-card">
+            <h2>Jadwal Kuliah Lengkap</h2>
+            <div class="table-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Waktu</th>
+                            <th>Mata Kuliah</th>
+                            <th>SKS</th>
+                            <th>Ruang</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3" class="day-cell">Senin</td>
+                            <td>08:00 - 09:20</td>
+                            <td>APBO B</td>
+                            <td>2</td>
+                            <td>D3.01</td>
+                        </tr>
+                        <tr>
+                            <td>10:00 - 12:00</td>
+                            <td>Pemrosesan Paralel B</td>
+                            <td>3</td>
+                            <td>D3.04</td>
+                        </tr>
+                        <tr>
+                            <td>12:40 - 14:00</td>
+                            <td>Internet of Things C</td>
+                            <td>2</td>
+                            <td>D2.01</td>
+                        </tr>
+                        <tr class="row-separator">
+                            <td rowspan="2" class="day-cell">Selasa</td>
+                            <td>10:00 - 12:00</td>
+                            <td>Pengolahan Citra Digital B</td>
+                            <td>3</td>
+                            <td>D2.02</td>
+                        </tr>
+                        <tr>
+                            <td>12:40 - 14:40</td>
+                            <td>Rekayasa Perangkat Lunak B</td>
+                            <td>3</td>
+                            <td>A3.02</td>
+                        </tr>
+                        <tr class="row-separator">
+                            <td rowspan="2" class="day-cell">Rabu</td>
+                            <td>08:00 - 10:00</td>
+                            <td>Pemrograman Visual C</td>
+                            <td>3</td>
+                            <td>A3.02</td>
+                        </tr>
+                        <tr>
+                            <td>12:40 - 14:40</td>
+                            <td>Sistem Berkas B</td>
+                            <td>3</td>
+                            <td>D3.03</td>
+                        </tr>
+                        <tr class="row-separator">
+                            <td>Kamis</td>
+                            <td>10:00 - 12:00</td>
+                            <td>Pemrograman Web B</td>
+                            <td>3</td>
+                            <td>D3.04</td>
+                        </tr>
+                        <tr class="row-separator">
+                            <td>Jumat</td>
+                            <td>10:00 - 11:20</td>
+                            <td>Tata Tulis Karya Ilmiah B</td>
+                            <td>2</td>
+                            <td>D2.02</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+ 
+        <section class="glass-card">
+            <h2>Form Kontak</h2>
+            <!-- ACTION diarahkan ke proses.php | METHOD POST -->
+            <form class="galaxy-form" action="proses.php" method="POST">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap *</label>
+                    <input type="text" id="nama" name="nama" placeholder="Siapa namamu?" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" placeholder="email@kamu.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="tgl">Tanggal Lahir *</label>
+                    <input type="date" id="tgl" name="tgl" required>
+                </div>
+                <div class="form-group">
+                    <label>Pesan</label>
+                    <textarea name="pesan" rows="3" placeholder="Apa yang ingin kamu sampaikan?"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Kirim Data</button>
+            </form>
+            <!-- Link ke admin panel -->
+            <p style="text-align:center; margin-top:20px; font-size:0.8rem; color:#8892b0;">
+                <a href="login.php" style="color:#8892b0; text-decoration:none;">🔐 Admin Panel</a>
+            </p>
+        </section>
+    </main>
+ 
+    <footer class="main-footer">
+        <p>© 2026 CEO HEBAT ZIO | Terhubung di Seluruh Galaksi</p>
+    </footer>
+ 
+    <script src="script.js"></script>
+    <script>
+        // Tampilkan notifikasi berdasarkan URL parameter
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('status') === 'sukses') {
+            document.getElementById('notif-sukses').classList.add('show');
+        } else if (params.get('status') === 'error') {
+            const el = document.getElementById('notif-error');
+            el.innerHTML = '⚠️ ' + (decodeURIComponent(params.get('msg')) || 'Terjadi kesalahan.');
+            el.classList.add('show');
+        }
+    </script>
+</body>
+</html>

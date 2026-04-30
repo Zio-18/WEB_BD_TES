@@ -1,0 +1,212 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    /* Background */
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Max Width Kontainer (Tengah) */
+.content-wrapper {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Navigasi Flexbox */
+.main-header {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid #64ffda;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.nav-link {
+    color: #8892b0;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.nav-link:hover, .nav-link:focus {
+    color: #64ffda;
+    text-shadow: 0 0 8px #64ffda;
+    outline: none;
+}
+
+.active { color: white; border-bottom: 2px solid #64ffda; }
+
+/* Kartu Transparan */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 25px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+h2 {
+    text-align: center;
+    color: #64ffda;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Layout Foto di Tengah*/
+.profile-layout-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 25px;
+    text-align: center;
+}
+
+.profile-img-container {
+    flex: 0 0 160px; 
+    width: 160px;
+    height: 160px;
+}
+
+/* Border Foto*/
+.profile-img-galaxy {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 50%;
+    
+    
+    border: 3px solid #64ffda;
+    
+    
+    box-shadow: 
+        0 0 15px rgba(100, 255, 218, 0.6), 
+        0 0 30px rgba(189, 147, 249, 0.4), 
+        inset 0 0 10px rgba(100, 255, 218, 0.4); 
+        
+    
+    animation: galaxyPulse 2s infinite alternate;
+}
+
+.bio-centered {
+    max-width: 600px;
+}
+
+.bio-centered p {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    color: #ccd6f6;
+}
+
+/* List Styles */
+.hobi-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.hobi-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 250px;
+}
+
+h3 { color: white; margin-bottom: 10px; border-bottom: 1px solid rgba(100, 255, 218, 0.3); padding-bottom: 5px;}
+
+.list-style {
+    list-style-position: inside;
+    color: #ccd6f6;
+}
+
+/* Tabel Jadwal */
+.table-container { overflow-x: auto; }
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.85rem;
+}
+.styled-table th, .styled-table td {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.styled-table th {
+    background-color: rgba(100, 255, 218, 0.1);
+    color: #64ffda;
+}
+.day-cell { color: #64ffda; font-weight: bold; background: rgba(100, 255, 218, 0.05); text-align: center; text-transform: uppercase;}
+.row-separator { border-top: 2px solid #64ffda; }
+
+/* Form */
+.galaxy-form { display: flex; flex-direction: column; gap: 15px; }
+.form-group { display: flex; flex-direction: column; }
+label { color: #64ffda; font-weight: bold; margin-bottom: 5px;}
+input, textarea {
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #3a4b5c;
+    color: white;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+input:focus, textarea:focus { border-color: #64ffda; outline: none; box-shadow: 0 0 8px rgba(100, 255, 218, 0.3); }
+
+.btn-submit {
+    background: #64ffda;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    color: #090a0f;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background: #fff;
+    box-shadow: 0 0 15px #64ffda;
+    transform: translateY(-2px);
+}
+
+.light-mode {
+    background: white;
+    color: black;
+}
+
+.light-mode .glass-card {
+    background: #f4f4f4;
+    color: black;
+}
+
+.main-footer { text-align: center; padding: 40px; color: #8892b0; font-size: 0.8rem; border-top: 1px solid rgba(100, 255, 218, 0.2); margin-top: 20px;}
+
+/* --- KEYFRAMES: Animasi Pijar --- */
+@keyframes galaxyPulse {
+    0% {
+        box-shadow: 
+            0 0 15px rgba(100, 255, 218, 0.6),
+            0 0 30px rgba(189, 147, 249, 0.4);
+    }
+    100% {
+        box-shadow: 
+            0 0 20px rgba(100, 255, 218, 0.8),
+            0 0 40px rgba(189, 147, 249, 0.6);
+    }
+}
